@@ -43,9 +43,8 @@ header{position:sticky;top:0;z-index:10;background:#000}
 .sections a[aria-current]{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 html[lang=ja] .sections a{font-size:12px;letter-spacing:.07em}
 .lang{margin-right:-10px}
-.lang:before{content:"/";color:#666;font-size:11px;order:1}
+.lang span{color:#666;font-size:11px}
 .lang button{width:36px;letter-spacing:.08em}
-.lang button:last-child{order:2}
 .lang button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;color:white}
 
 /* Text sections */
@@ -56,7 +55,7 @@ section h2{padding-top:27px}
 .intro span{display:block}
 .intro span[lang=en]{font:400 clamp(22px,2.2vw,27px)/1.32 Instrument,Georgia,serif;letter-spacing:.01em;text-wrap:balance}
 .intro span[lang=ja]{margin-top:6px;color:#bbb;font-size:13px;letter-spacing:.06em}
-html[lang=en] .intro span[lang=ja]{display:none}
+html:not([lang=ja]) .intro span[lang=ja]{display:none}
 ul{list-style:none}
 li{padding:22px 0}
 li+li{border-top:1px solid #252525}
@@ -70,7 +69,8 @@ li p+p{margin-top:3px}
 
 .recognition h3{font-size:17px;letter-spacing:.03em}
 .recognition p{margin-top:6px}
-.press h3 span{font-size:.86em;color:#bbb}
+.press h3{display:flex;align-items:baseline;gap:.35em}
+.press h3 span:not(:first-child){font-size:.86em;color:#bbb}
 .issues{display:flex;flex-wrap:wrap;gap:0 25px;margin-top:6px}
 .issues a{font-size:13px;color:#eee;text-underline-offset:5px;padding:10px 0}
 
@@ -204,6 +204,46 @@ html{scroll-padding-bottom:var(--notice,0px)}
 #analytics-choice{max-height:48svh;overflow:auto}
 .form-hint a{white-space:nowrap}
 
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* Language switch and Cyrillic typography */
+.lang{flex-shrink:0}
+.intro span[lang=ru]{display:none}
+html[lang=ru] .intro span[lang=en]{display:none}
+html[lang=ru] .intro span[lang=ru],html[lang=ru] .inquiry-intro{display:block;font:400 clamp(21px,1.8vw,25px)/1.38 Georgia,"Times New Roman",serif;letter-spacing:0;text-wrap:balance}
+html[lang=ru] h2{letter-spacing:.13em}
+html[lang=ru] .sections a{letter-spacing:.07em}
+html[lang=ru] .identity p span{display:block}
+html[lang=ru] .identity p b{display:none}
+html[lang=ru] .form-hint a{white-space:normal}
+html[lang=ru] .note{line-height:1.85}
+html[lang=ru] .form-actions button{flex-shrink:0}
+@media(min-width:941px) and (max-width:1130px){
+ .bar{gap:12px}
+ .sections{gap:14px}
+ .sections a,html[lang=ru] .sections a{letter-spacing:.045em}
+ .lang button{width:32px}
+}
+@media(max-width:940px){
+ html[lang=ru]{--navH:124px}
+}
+@media(max-width:720px){
+ html[lang=ru] .intro span[lang=ru],html[lang=ru] .inquiry-intro{font-size:21px}
+ html[lang=ru] .sections a{font-size:10.5px;letter-spacing:.025em}
+}
+@media(max-width:520px){
+ .lang{margin-right:-10px}
+ .lang button{width:37px}
+ html[lang=ru]{--navH:128px}
+ html[lang=ru] .identity p{font-size:10.5px}
+ html[lang=ru] .sections a{font-size:clamp(10px,2.7vw,11px);letter-spacing:.015em;min-width:0}
+ html[lang=ru] #analytics-choice button{font-size:12px}
+}
+@media(max-width:365px){
+ .lang button{width:32px}
+ .bar h1{font-size:13px;letter-spacing:.075em}
+ html[lang=ru] .sections a{font-size:clamp(9.5px,3vw,10.5px);letter-spacing:0}
+}
+
 </style>
 <link rel="canonical" href="https://triplewin-design.github.io/heigo-sadohara/">
 <meta property="og:type" content="website">
@@ -217,77 +257,104 @@ html{scroll-padding-bottom:var(--notice,0px)}
 <body id="top">
 <header><div class="bar">
 <div class="identity"><h1><a href="#top">HEIGO SADOHARA</a></h1>
-<p>Automotive Designer <b>·</b> Design Management / Generative AI</p></div>
+<p><span data-en="Automotive Designer" data-ja="Automotive Designer" data-ru="Автомобильный дизайнер">Automotive Designer</span> <b>·</b> <span data-en="Design Management / Generative AI" data-ja="Design Management / Generative AI" data-ru="Управление дизайном / Генеративный ИИ">Design Management / Generative AI</span></p></div>
 <nav class="sections" aria-label="Portfolio">
-<a href="#philosophy" data-en="Philosophy" data-ja="デザイン哲学">Philosophy</a><a href="#work" data-en="Work" data-ja="作品">Work</a><a href="#career" data-en="Career" data-ja="経歴">Career</a><a href="#recognition" data-en="Recognition" data-ja="掲載・選出">Recognition</a><a href="#contact" data-en="Contact" data-ja="問い合わせ">Contact</a>
+<a href="#philosophy" data-en="Philosophy" data-ja="デザイン哲学" data-ru="Философия">Philosophy</a><a href="#work" data-en="Work" data-ja="作品" data-ru="Работа">Work</a><a href="#career" data-en="Career" data-ja="経歴" data-ru="Опыт">Career</a><a href="#recognition" data-en="Recognition" data-ja="掲載・選出" data-ru="Признание">Recognition</a><a href="#contact" data-en="Contact" data-ja="問い合わせ" data-ru="Связь">Contact</a>
 </nav>
-<nav class="lang" aria-label="Language"><button lang="ja" aria-label="日本語" aria-pressed="false">JP</button><button lang="en" aria-label="English" aria-pressed="true">EN</button></nav>
+<nav class="lang" aria-label="Language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" lang="ja" aria-label="日本語" aria-pressed="false">JP</button><span aria-hidden="true">/</span><button type="button" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></nav>
 </div></header>
 <main>
-<section id="philosophy" class="intro"><h2>Design Philosophy</h2>
-<p><span lang="en">Form, technology, and human imagination.</span><span lang="ja">造形、技術、そして人間の想像力。</span></p></section>
+<section id="philosophy" class="intro"><h2 data-en="Design Philosophy" data-ja="Design Philosophy" data-ru="Философия дизайна">Design Philosophy</h2>
+<p><span lang="en">Form, technology, and human imagination.</span><span lang="ru">Форма, технологии и человеческое воображение.</span><span lang="ja">造形、技術、そして人間の想像力。</span></p></section>
 <section id="work" class="exhibition" aria-labelledby="selected">
-<div class="work-heading"><h2 id="selected">Selected Work</h2><span>2025</span></div>
-<h3>Strata of Humanity – Algorithmic Prayer</h3>
+<div class="work-heading"><h2 id="selected" data-en="Selected Work" data-ja="Selected Work" data-ru="Избранная работа">Selected Work</h2><span>2025</span></div>
+<h3 lang="en">Strata of Humanity – Algorithmic Prayer</h3>
 <div class="credits">
-<p class="byline">Generative Art by <a href="https://ai-arts.org/galleries/ai-arts/strata-of-humanity-algorithmic-prayer/" rel="noopener noreferrer" aria-label="8.6e10 — AI-ARTS">8.6e10 <span aria-hidden="true">↗</span></a></p>
-<p class="artmeta" data-en="4th AI-ARTS Competition 2025 · AI Judge selection" data-ja="AI-ARTS 第4回AI画像コンペティション（2025年）選出">4th AI-ARTS Competition 2025 · AI Judge selection</p>
+<p class="byline"><span data-en="Generative Art by" data-ja="生成アート · 作者" data-ru="Генеративное искусство ·">Generative Art by</span> <a href="https://ai-arts.org/galleries/ai-arts/strata-of-humanity-algorithmic-prayer/" rel="noopener noreferrer" aria-label="8.6e10 — AI-ARTS">8.6e10 <span aria-hidden="true">↗</span></a></p>
+<p class="artmeta" data-en="4th AI-ARTS Competition 2025 · AI Judge selection" data-ja="AI-ARTS 第4回AI画像コンペティション（2025年）選出" data-ru="IV конкурс AI-ARTS, 2025 · Работа вошла в десятку лучших по оценке ИИ">4th AI-ARTS Competition 2025 · AI Judge selection</p>
 </div>
 <div class="works"><button class="art" type="button" aria-haspopup="dialog"><img width="2912" height="1632" src="assets/strata-01.jpg" alt="白い層が顔と肩を形づくる人物像"></button><button class="art" type="button" aria-haspopup="dialog"><img loading="lazy" width="1920" height="2400" src="assets/strata-05.jpg" alt="鏡面のような断片が後方へ伸びる横顔"></button><button class="art" type="button" aria-haspopup="dialog"><img loading="lazy" width="1920" height="2400" src="assets/strata-02.jpg" alt="青白い層と渦からなる伏し目の横顔"></button></div>
-<p class="note" data-en="Inventions, rituals, languages and dreams form the layers of our shared memory. Using generative AI, I gave those layers human form, merging skin and clothing into a single surface. Each fold evokes a prayer, one thought laid upon another." data-ja="発明、儀式、言葉、夢。人類の記憶を幾重もの層として捉え、生成AIで肌と衣服が溶け合う人の姿に描き出した。そのひだの一つひとつに、思いを重ねる「祈り」を託した。">Inventions, rituals, languages and dreams form the layers of our shared memory. Using generative AI, I gave those layers human form, merging skin and clothing into a single surface. Each fold evokes a prayer, one thought laid upon another.</p>
+<p class="note" data-en="Inventions, rituals, languages and dreams form the layers of our shared memory. Using generative AI, I gave those layers human form, merging skin and clothing into a single surface. Each fold evokes a prayer, one thought laid upon another." data-ja="発明、儀式、言葉、夢。人類の記憶を幾重もの層として捉え、生成AIで肌と衣服が溶け合う人の姿に描き出した。そのひだの一つひとつに、思いを重ねる「祈り」を託した。" data-ru="Изобретения, обряды, языки и сны образуют слои нашей общей памяти. С помощью генеративного ИИ я придал этим слоям человеческий облик. Кожа и одежда сливаются в единую поверхность. Каждая складка напоминает о молитве, в которой одна мысль ложится поверх другой.">Inventions, rituals, languages and dreams form the layers of our shared memory. Using generative AI, I gave those layers human form, merging skin and clothing into a single surface. Each fold evokes a prayer, one thought laid upon another.</p>
 </section>
 <dialog aria-label="Strata of Humanity – Algorithmic Prayer"><img alt=""><div class="controls"><button aria-label="Previous">←</button><span aria-live="polite"></span><button aria-label="Next">→</button><button aria-label="Close">×</button></div></dialog>
-<section id="career"><h2>Career</h2>
+<section id="career"><h2 data-en="Career" data-ja="Career" data-ru="Опыт работы">Career</h2>
 <ul>
-<li><h3>SLD</h3><p class="field">Design Management</p><p data-en="Designing automotive seats and accessories and bringing them into production." data-ja="自動車用シート・用品のデザインと量産化">Designing automotive seats and accessories and bringing them into production.</p><p data-en="Managing collaborative projects between industry and universities." data-ja="産学共同プロジェクトのマネジメント">Managing collaborative projects between industry and universities.</p></li>
-<li><h3><a href="https://design-recruit.suzuki.co.jp/about/#about-base" target="_blank" rel="noopener noreferrer">Suzuki Motor Corporation<span aria-hidden="true">↗</span></a></h3><p class="field">Yokohama Research Center</p><p data-en="Advanced automotive design and concept development." data-ja="横浜研究所での先行デザイン・コンセプトワーク">Advanced automotive design and concept development.</p></li>
-<li><h3><a href="https://www.mitsubishi-motors.com/en/brand/design/" target="_blank" rel="noopener noreferrer">Mitsubishi Motors Corporation<span aria-hidden="true">↗</span></a></h3><p class="field" data-en="Design Department" data-ja="デザイン部">Design Department</p><p data-en="Contributed to the design of a large SUV." data-ja="大型SUVのデザインに参画">Contributed to the design of a large SUV.</p></li>
-<li><h3><a href="https://tar.co.jp/index.html" target="_blank" rel="noopener noreferrer">Tecno Art Research<span aria-hidden="true">↗</span></a></h3><p class="field" data-en="Automotive Design" data-ja="自動車デザイン">Automotive Design</p><p data-en="Contributed to the design of concept cars, sports sedans and SUVs." data-ja="コンセプトカー・スポーツセダン・SUVのデザインに参画">Contributed to the design of concept cars, sports sedans and SUVs.</p></li>
+<li><h3>SLD</h3><p class="field" data-en="Design Management" data-ja="Design Management" data-ru="Управление дизайном">Design Management</p><p data-en="Designing automotive seats and accessories and bringing them into production." data-ja="自動車用シート・用品のデザインと量産化" data-ru="Проектирование автомобильных сидений и аксессуаров, подготовка к серийному производству.">Designing automotive seats and accessories and bringing them into production.</p><p data-en="Managing collaborative projects between industry and universities." data-ja="産学共同プロジェクトのマネジメント" data-ru="Руководство совместными проектами предприятий и университетов.">Managing collaborative projects between industry and universities.</p></li>
+<li><h3><a href="https://design-recruit.suzuki.co.jp/about/#about-base" target="_blank" rel="noopener noreferrer">Suzuki Motor Corporation<span aria-hidden="true">↗</span></a></h3><p class="field" data-en="Yokohama Research Center" data-ja="Yokohama Research Center" data-ru="Исследовательский центр в Иокогаме">Yokohama Research Center</p><p data-en="Advanced automotive design and concept development." data-ja="横浜研究所での先行デザイン・コンセプトワーク" data-ru="Перспективный дизайн автомобилей и разработка концепций.">Advanced automotive design and concept development.</p></li>
+<li><h3><a href="https://www.mitsubishi-motors.com/en/brand/design/" target="_blank" rel="noopener noreferrer">Mitsubishi Motors Corporation<span aria-hidden="true">↗</span></a></h3><p class="field" data-en="Design Department" data-ja="デザイン部" data-ru="Отдел дизайна">Design Department</p><p data-en="Contributed to the design of a large SUV." data-ja="大型SUVのデザインに参画" data-ru="Участие в разработке дизайна полноразмерного внедорожника.">Contributed to the design of a large SUV.</p></li>
+<li><h3><a href="https://tar.co.jp/index.html" target="_blank" rel="noopener noreferrer">Tecno Art Research<span aria-hidden="true">↗</span></a></h3><p class="field" data-en="Automotive Design" data-ja="自動車デザイン" data-ru="Автомобильный дизайн">Automotive Design</p><p data-en="Contributed to the design of concept cars, sports sedans and SUVs." data-ja="コンセプトカー・スポーツセダン・SUVのデザインに参画" data-ru="Участие в разработке дизайна концепт-каров, спортивных седанов и внедорожников.">Contributed to the design of concept cars, sports sedans and SUVs.</p></li>
 </ul></section>
 <section id="recognition" class="recognition">
-<h2>Recognition</h2>
+<h2 data-en="Recognition" data-ja="Recognition" data-ru="Конкурс и публикации">Recognition</h2>
 <ul>
-<li><h3 data-en="4th AI-ARTS Competition 2025" data-ja="AI-ARTS 第4回AI画像コンペティション（2025年）">4th AI-ARTS Competition 2025</h3><p data-en="Strata of Humanity – Algorithmic Prayer by 8.6e10 ranked 6th in the AI Judge’s Top 10." data-ja="8.6e10名義の『Strata of Humanity – Algorithmic Prayer』がAI審査で第6位に選出。">Strata of Humanity – Algorithmic Prayer by 8.6e10 ranked 6th in the AI Judge’s Top 10.</p><div class="issues"><a href="https://ai-arts.org/competitions/4th-ai-arts-competition-2025/winners" rel="noopener noreferrer"><span data-en="AI-ARTS 2025 Official Site" data-ja="AI-ARTS公式サイト 2025">AI-ARTS 2025 Official Site</span> ↗</a><a href="https://ai-arts.org/galleries/ai-arts/strata-of-humanity-algorithmic-prayer?galleryId=d80b56e6-1213-5c4a-a205-a2ce419dea5d" rel="noopener noreferrer"><span data-en="Official results" data-ja="公式審査結果">Official results</span> ↗</a></div></li>
-<li class="press"><h3>Seven Arts <span lang="ru">／ Семь искусств</span></h3>
-<p data-en="Works credited to 8.6e10 in Igor Mandel’s two-part essay on AI and visual art." data-ja="イゴール・マンデルによるAIと視覚芸術の評論に、8.6e10名義の作品を掲載。">Works credited to 8.6e10 in Igor Mandel’s two-part essay on AI and visual art.</p>
-<div class="issues"><a href="https://7i.7iskusstv.com/y2026/nomer4/mandel/#:~:text=Digital%20souls" target="_blank" rel="noopener noreferrer"><span data-en="April 2026 · Fig. 38 · Digital souls" data-ja="2026年4月号 · 図38 · Digital souls">April 2026 · Fig. 38 · Digital souls</span> ↗</a><a href="https://7i.7iskusstv.com/y2026/nomer5/mandel/#:~:text=%D0%A0%D0%B8%D1%81.%2065.%208.6e10" target="_blank" rel="noopener noreferrer"><span data-en="May 2026 · Fig. 65" data-ja="2026年5月号 · 図65">May 2026 · Fig. 65</span> ↗</a></div></li>
+<li><h3 data-en="4th AI-ARTS Competition 2025" data-ja="AI-ARTS 第4回AI画像コンペティション（2025年）" data-ru="IV конкурс AI-ARTS, 2025">4th AI-ARTS Competition 2025</h3><p data-en="Strata of Humanity – Algorithmic Prayer by 8.6e10 ranked 6th in the AI Judge’s Top 10." data-ja="8.6e10名義の『Strata of Humanity – Algorithmic Prayer』がAI審査で第6位に選出。" data-ru="Работа Strata of Humanity – Algorithmic Prayer под псевдонимом 8.6e10 заняла шестое место в рейтинге ИИ-жюри.">Strata of Humanity – Algorithmic Prayer by 8.6e10 ranked 6th in the AI Judge’s Top 10.</p><div class="issues"><a href="https://ai-arts.org/competitions/4th-ai-arts-competition-2025/winners" rel="noopener noreferrer"><span data-en="AI-ARTS 2025 Official Site" data-ja="AI-ARTS公式サイト 2025" data-ru="Сайт конкурса AI-ARTS 2025">AI-ARTS 2025 Official Site</span> ↗</a><a href="https://ai-arts.org/galleries/ai-arts/strata-of-humanity-algorithmic-prayer?galleryId=d80b56e6-1213-5c4a-a205-a2ce419dea5d" rel="noopener noreferrer"><span data-en="Official results" data-ja="公式審査結果" data-ru="Результаты конкурса">Official results</span> ↗</a></div></li>
+<li class="press"><h3><span lang="en">Seven Arts</span><span aria-hidden="true"> / </span><span lang="ru">Семь искусств</span></h3>
+<p data-en="Works credited to 8.6e10 in Igor Mandel’s two-part essay on AI and visual art." data-ja="イゴール・マンデルによるAIと視覚芸術の評論に、8.6e10名義の作品を掲載。" data-ru="В обеих частях статьи Игоря Манделя об искусственном интеллекте и изобразительном искусстве опубликованы мои работы под псевдонимом 8.6e10.">Works credited to 8.6e10 in Igor Mandel’s two-part essay on AI and visual art.</p>
+<div class="issues"><a href="https://7i.7iskusstv.com/y2026/nomer4/mandel/#:~:text=Digital%20souls" target="_blank" rel="noopener noreferrer"><span data-en="April 2026 · Fig. 38 · Digital souls" data-ja="2026年4月号 · 図38 · Digital souls" data-ru="Апрель 2026 · Рис. 38 · Digital souls">April 2026 · Fig. 38 · Digital souls</span> ↗</a><a href="https://7i.7iskusstv.com/y2026/nomer5/mandel/#:~:text=%D0%A0%D0%B8%D1%81.%2065.%208.6e10" target="_blank" rel="noopener noreferrer"><span data-en="May 2026 · Fig. 65" data-ja="2026年5月号 · 図65" data-ru="Май 2026 · Рис. 65">May 2026 · Fig. 65</span> ↗</a></div></li>
 </ul>
 </section>
 <section id="contact" aria-labelledby="contact-heading">
-<h2 id="contact-heading" data-en="Contact" data-ja="お問い合わせ">Contact</h2>
+<h2 id="contact-heading" data-en="Contact" data-ja="お問い合わせ" data-ru="Связаться со мной">Contact</h2>
 <form id="inquiry" method="post" novalidate>
-<p class="inquiry-intro" data-en="For design projects, collaborations and press inquiries." data-ja="デザインのご依頼、共同制作、取材のご相談をお寄せください。">For design projects, collaborations and press inquiries.</p>
+<p class="inquiry-intro" data-en="For design projects, collaborations and press inquiries." data-ja="デザインのご依頼、共同制作、取材のご相談をお寄せください。" data-ru="Напишите мне, если хотите обсудить дизайн-проект, сотрудничество или интервью.">For design projects, collaborations and press inquiries.</p>
 <div class="form-fields">
-<label><span data-en="Name" data-ja="お名前">Name</span><input type="text" name="name" autocomplete="name" required aria-describedby="inquiry-status" maxlength="120"></label>
-<label><span data-en="Email" data-ja="メールアドレス">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="inquiry-status" maxlength="254"></label>
-<label><span data-en="Message" data-ja="お問い合わせ内容">Message</span><textarea name="message" rows="4" required aria-describedby="inquiry-status" maxlength="4000"></textarea></label>
+<label><span data-en="Name" data-ja="お名前" data-ru="Имя">Name</span><input type="text" name="name" autocomplete="name" required aria-describedby="inquiry-status" maxlength="120"></label>
+<label><span data-en="Email" data-ja="メールアドレス" data-ru="Электронная почта">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="inquiry-status" maxlength="254"></label>
+<label><span data-en="Message" data-ja="お問い合わせ内容" data-ru="Сообщение">Message</span><textarea name="message" rows="4" required aria-describedby="inquiry-status" maxlength="4000"></textarea></label>
 </div>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
-<p class="form-hint"><span data-en="Your details are sent via Formspree to respond to your inquiry." data-ja="入力内容はお問い合わせへの返信のためにFormspreeを通じて送信されます。">Your details are sent via Formspree to respond to your inquiry.</span> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"><span data-en="Privacy" data-ja="プライバシー">Privacy</span> ↗</a></p>
+<p class="form-hint"><span data-en="Your details are sent via Formspree to respond to your inquiry." data-ja="入力内容はお問い合わせへの返信のためにFormspreeを通じて送信されます。" data-ru="Ваши данные передаются через Formspree, чтобы я мог ответить на ваше сообщение.">Your details are sent via Formspree to respond to your inquiry.</span> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"><span data-en="Privacy" data-ja="プライバシー" data-ru="Политика конфиденциальности">Privacy</span> ↗</a></p>
 <div class="form-actions">
-<button type="submit" disabled><span data-en="Send message" data-ja="送信する">Send message</span><span aria-hidden="true">→</span></button>
+<button type="submit" disabled><span data-en="Send message" data-ja="送信する" data-ru="Отправить">Send message</span><span aria-hidden="true">→</span></button>
 <p id="inquiry-status" class="form-status" role="status" aria-live="polite"></p>
 </div>
 </form>
 </section>
 </main>
-<footer><span>© Heigo Sadohara</span><button hidden type="button" id="privacy-settings" data-en="Analytics settings" data-ja="アクセス解析の設定">Analytics settings</button></footer>
+<footer><span>© Heigo Sadohara</span><button hidden type="button" id="privacy-settings" data-en="Analytics settings" data-ja="アクセス解析の設定" data-ru="Настройки аналитики">Analytics settings</button></footer>
 <aside hidden id="analytics-choice" aria-labelledby="analytics-description">
-<div><p id="analytics-description"><span data-en="May I use Google Analytics cookies to understand visits and how people explore my work?" data-ja="訪問数や作品の閲覧状況を把握するため、Google アナリティクスのCookieを使用してもよろしいですか？">May I use Google Analytics cookies to understand visits and how people explore my work?</span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" data-en="Details" data-ja="詳細">Details</a></p>
-<button type="button" id="decline" data-en="Decline" data-ja="許可しない">Decline</button>
-<button type="button" id="allow" data-en="Allow" data-ja="許可する">Allow</button></div>
+<div><p id="analytics-description"><span data-en="May I use Google Analytics cookies to understand visits and how people explore my work?" data-ja="訪問数や作品の閲覧状況を把握するため、Google アナリティクスのCookieを使用してもよろしいですか？" data-ru="Разрешить использование файлов cookie Google Аналитики, чтобы узнать, сколько людей посещают сайт и как они знакомятся с моими работами?">May I use Google Analytics cookies to understand visits and how people explore my work?</span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" data-en="Details" data-ja="詳細" data-ru="Подробнее">Details</a></p>
+<button type="button" id="decline" data-en="Decline" data-ja="許可しない" data-ru="Отклонить">Decline</button>
+<button type="button" id="allow" data-en="Allow" data-ja="許可する" data-ru="Разрешить">Allow</button></div>
 </aside>
 <script>
-const labels=document.querySelectorAll('[data-en]'),languages=document.querySelectorAll('.lang button')
-
-languages.forEach(button=>button.onclick=()=>{
- document.documentElement.lang=button.lang
- languages.forEach(b=>b.setAttribute('aria-pressed',b===button))
- labels.forEach(label=>label.textContent=label.dataset[button.lang])
-})
-
 const modal=document.querySelector('dialog'),large=modal.querySelector('img'),frames=[...document.querySelectorAll('.art img')],controls=modal.querySelectorAll('button')
-const english=['A figure with a face and shoulders formed from white folds','A profile trailing mirrored fragments','A lowered profile in pale blue layers and spirals']
+const languages = [...document.querySelectorAll('.lang button')]
+const languageCodes = languages.map(button=>button.lang)
+const labels = document.querySelectorAll('[data-en]')
+const pressTitle = document.querySelector('.press h3')
+const imageDescriptions = {
+ en:['A figure with a face and shoulders formed from white folds','A profile trailing mirrored fragments','A lowered profile in pale blue layers and spirals'],
+ ja:frames.map(image=>image.alt),
+ ru:['Лицо и плечи фигуры образованы белыми складками','Профиль лица со шлейфом зеркальных фрагментов','Склонённая голова в профиль из голубовато-белых слоёв и завитков']
+}
+const interfaceLabels = {
+ en:['Portfolio','Language','Previous','Next','Close'],
+ ja:['ポートフォリオ','言語','前の作品','次の作品','閉じる'],
+ ru:['Портфолио','Язык','Предыдущая работа','Следующая работа','Закрыть']
+}
+const namedControls = [document.querySelector('.sections'),document.querySelector('.lang'),...controls]
+const defaultTitle = document.title
+const summary = document.querySelector('meta[name="description"]')
+const defaultSummary = summary.content
+function languageFromURL(){
+ const value = new URLSearchParams(location.search).get('lang')?.toLowerCase()
+ if (value==='jp') return 'ja'
+ return languageCodes.includes(value) ? value : 'en'
+}
+function setLanguage(lang){
+ document.documentElement.lang = lang
+ document.title = lang==='ru' ? 'HEIGO SADOHARA — Автомобильный дизайнер | Управление дизайном / Генеративный ИИ' : defaultTitle
+ summary.content = lang==='ru' ? 'Heigo Sadohara. Автомобильный дизайн, управление дизайном и генеративный ИИ. Избранная работа, опыт и публикации.' : defaultSummary
+ languages.forEach(button=>button.setAttribute('aria-pressed',button.lang===lang))
+ labels.forEach(label=>label.textContent=label.dataset[lang])
+ namedControls.forEach((control,i)=>control.setAttribute('aria-label',interfaceLabels[lang][i]))
+ frames.forEach((image,i)=>image.alt=imageDescriptions[lang][i])
+ if (modal.open) large.alt=frames[current].alt
+ const first = pressTitle.querySelector(lang==='ru'?'[lang=ru]':'[lang=en]')
+ if (first!==pressTitle.firstElementChild) pressTitle.append(...[...pressTitle.children].reverse())
+}
+
 let current=0
 function show(n){
  current=(n+frames.length)%frames.length
@@ -296,8 +363,7 @@ function show(n){
  if(!modal.open)modal.showModal()
  track('artwork_view',{artwork_index:current+1})
 }
-frames.forEach((im,i)=>{im.parentElement.onclick=()=>show(i);im.dataset.original=im.alt;im.alt=english[i]})
-languages.forEach(b=>b.addEventListener('click',()=>frames.forEach((im,i)=>im.alt=b.lang==='en'?english[i]:im.dataset.original)))
+frames.forEach((im,i)=>{im.parentElement.onclick=()=>show(i)})
 controls[0].onclick=()=>show(current-1)
 controls[1].onclick=()=>show(current+1)
 controls[2].onclick=large.onclick=()=>modal.close()
@@ -323,6 +389,7 @@ addEventListener('hashchange',currentSection)
 addEventListener('resize',currentSection)
 addEventListener('pageshow',currentSection)
 new ResizeObserver(currentSection).observe(document.querySelector('main'))
+setLanguage(languageFromURL())
 currentSection()
 
 const measurementId = 'G-9CSVWS5Q0V'
@@ -349,6 +416,7 @@ function startAnalytics() {
  }
  const page = new URL(location.pathname,location.origin)
  const query = new URLSearchParams(location.search)
+ if (document.documentElement.lang!=='en') page.searchParams.set('lang',document.documentElement.lang)
  for (const key of ['utm_source','utm_medium','utm_campaign']) {
   const value = query.get(key)
   if (value && /^[a-z0-9_-]{1,50}$/i.test(value)) page.searchParams.set(key,value)
@@ -407,23 +475,43 @@ const feedback = form.querySelector('.form-status')
 const canSend = onSite && /^[a-zA-Z0-9]{6,32}$/.test(formId)
 let statusKey = ''
 const messages = {
- offline:['Sending is unavailable in this preview.','プレビューでは送信できません。'],
- unavailable:['The contact form is currently unavailable.','現在、フォームの送信を停止しています。'],
- name:['Please enter your name.','お名前を入力してください。'],
- email:['Please enter a valid email address.','メールアドレスを正しく入力してください。'],
- message:['Please enter a message.','お問い合わせ内容を入力してください。'],
- sending:['Sending…','送信中です。'],
- sent:['Thank you. Your message has been sent.','お問い合わせありがとうございます。送信が完了しました。'],
- error:['Delivery could not be confirmed. Please try again later.','送信を確認できませんでした。時間をおいて再度お試しください。']
+ offline:['Sending is unavailable in this preview.','プレビューでは送信できません。','В режиме предпросмотра отправка недоступна.'],
+ unavailable:['The contact form is currently unavailable.','現在、フォームの送信を停止しています。','Форма обратной связи временно недоступна.'],
+ name:['Please enter your name.','お名前を入力してください。','Введите ваше имя.'],
+ email:['Please enter a valid email address.','メールアドレスを正しく入力してください。','Укажите корректный адрес электронной почты.'],
+ message:['Please enter a message.','お問い合わせ内容を入力してください。','Введите сообщение.'],
+ sending:['Sending…','送信中です。','Отправка…'],
+ sent:['Thank you. Your message has been sent.','お問い合わせありがとうございます。送信が完了しました。','Спасибо! Ваше сообщение отправлено.'],
+ error:['Delivery could not be confirmed. Please try again later.','送信を確認できませんでした。時間をおいて再度お試しください。','Не удалось подтвердить отправку. Попробуйте ещё раз позже.']
 }
 function formStatus(key) {
  statusKey = key
  feedback.dataset.error = ['name','email','message','error'].includes(key)
- feedback.textContent = key ? messages[key][document.documentElement.lang==='ja' ? 1 : 0] : ''
+ feedback.textContent = key ? messages[key][languageCodes.indexOf(document.documentElement.lang)] : ''
 }
-languages.forEach(button=>button.addEventListener('click',()=>formStatus(statusKey)))
+
 submitButton.disabled = !canSend
 if (!canSend) formStatus(onSite?'unavailable':'offline')
+function switchLanguage(lang) {
+ if (lang===document.documentElement.lang) return
+ const target = chapters.find(section=>location.hash==='#'+section.id)
+ const aligned = target && Math.abs(target.getBoundingClientRect().top-masthead.getBoundingClientRect().bottom)<14
+ setLanguage(lang)
+ formStatus(statusKey)
+ if (aligned) target.scrollIntoView({block:'start'})
+ currentSection()
+}
+languages.forEach(button=>button.addEventListener('click',()=>{
+ const url = new URL(location.href)
+ if (button.lang==='en') url.searchParams.delete('lang')
+ else url.searchParams.set('lang',button.lang)
+ if (url.href!==location.href) {
+  try {history.replaceState(history.state,'',url)} catch {}
+ }
+ switchLanguage(button.lang)
+}))
+addEventListener('popstate',()=>switchLanguage(languageFromURL()))
+
 form.addEventListener('input',e=>{
  e.target.removeAttribute('aria-invalid')
  if (canSend && statusKey !== 'sending') formStatus('')
